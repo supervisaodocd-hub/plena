@@ -1,0 +1,386 @@
+:root {
+    --green-dark: #042916;
+    --green-main: #084727;
+    --green-light: #0f6b3c;
+    --gold-main: #e5b324;
+    --gold-light: #ffd559;
+    --white: #ffffff;
+    --gray-bg: #f4f7f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--gray-bg);
+    color: #222;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: rgba(4, 41, 22, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--gold-main);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo-text {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo-text span {
+    color: var(--gold-main);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold-main);
+}
+
+/* Botões */
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold-main), var(--gold-light));
+    color: var(--green-dark);
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: inline-block;
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(229, 179, 36, 0.3);
+}
+
+.btn-outline {
+    border: 2px solid var(--gold-main);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--gold-main);
+    color: var(--green-dark);
+}
+
+/* Hero Section */
+.hero {
+    background: radial-gradient(circle at top right, var(--green-light), var(--green-dark));
+    color: var(--white);
+    padding: 150px 0 90px;
+    border-bottom: 4px solid var(--gold-main);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.badge {
+    background: rgba(229, 179, 36, 0.15);
+    border: 1px solid var(--gold-main);
+    color: var(--gold-light);
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--gold-main);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.image-frame {
+    border: 3px solid var(--gold-main);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.image-frame img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.image-frame:hover img {
+    transform: scale(1.05);
+}
+
+/* Stats */
+.stats {
+    background: var(--green-main);
+    color: var(--white);
+    padding: 40px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat-item h2, .stat-item span {
+    display: inline-block;
+    font-size: 2.5rem;
+    color: var(--gold-main);
+    font-weight: 800;
+}
+
+/* Services */
+.services {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    color: var(--green-dark);
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.gold-line {
+    width: 80px;
+    height: 4px;
+    background: var(--gold-main);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 35px 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--green-main);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-top-color: var(--gold-main);
+}
+
+.icon-gold {
+    font-size: 2.5rem;
+    color: var(--gold-main);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    color: var(--green-dark);
+    margin-bottom: 12px;
+}
+
+/* Simulator */
+.simulator {
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 80px 0;
+}
+
+.sim-box {
+    max-width: 650px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--gold-main);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.sim-box h2 {
+    color: var(--gold-main);
+    margin-bottom: 10px;
+}
+
+.form-group {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group select, .form-group input[type="range"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--gold-main);
+    background: var(--green-main);
+    color: var(--white);
+    font-size: 1rem;
+}
+
+.full-btn {
+    width: 100%;
+    font-size: 1.1rem;
+    margin-top: 15px;
+}
+
+/* Footer */
+footer {
+    background: #021a0e;
+    color: var(--white);
+    padding: 40px 0;
+    border-top: 2px solid var(--gold-main);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* WhatsApp Flutuante */
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25d366;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    z-index: 2000;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float i {
+    font-size: 1.6rem;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* Animação Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .hero-grid, .stats-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2rem; }
+}
+
+/* Ajuste da Logo no Cabeçalho */
+.logo-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+.logo-brand img {
+    height: 54px;
+    width: 54px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold-main);
+}
+.logo-brand strong {
+    color: var(--gold-main);
+}

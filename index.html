@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plena Limpeza Comercial | Tecnologia e Excelência</title>
+    <link rel="icon" type="image/jpeg" href="img/logo.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo-brand">
+                <img src="img/logo.jpg" alt="Logo Plena Limpeza Comercial">
+                <span>PLENA <strong>LIMPEZA</strong></span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#protocolos">Tecnologia & Protocolos</a></li>
+                    <li><a href="#servicos">Especialidades</a></li>
+                    <li><a href="#simulador">Orçamento</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-gold">Falar com Leticia</a>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <canvas id="techCanvas"></canvas>
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <span class="badge"><i class="fas fa-microchip"></i> Limpeza Corporativa Inteligente</span>
+                <h1>Padrão Plena:<br><span id="typewriter" class="gold-glow"></span><span class="cursor">|</span></h1>
+                <p>Unimos equipamentos de alta performance, produtos certificados e equipe especializada para elevar o nível do seu ambiente comercial.</p>
+                <div class="hero-buttons">
+                    <a href="#simulador" class="btn-gold">Simular Plano Agora</a>
+                    <a href="#protocolos" class="btn-outline">Ver Protocolos</a>
+                </div>
+            </div>
+            <div class="hero-image reveal">
+                <div class="image-frame tilt-card">
+                    <img src="img/equipe.png" alt="Equipe Plena Limpeza Comercial" onerror="this.src='img/logo.jpg'">
+                    <div class="scan-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-item reveal">
+                <h2 class="counter" data-target="100">0</h2><span>%</span>
+                <p>Equipe Uniformizada e Treinada</p>
+            </div>
+            <div class="stat-item reveal">
+                <h2 class="counter" data-target="250">0</h2><span>+</span>
+                <p>Ambientes Corporativos Atendidos</p>
+            </div>
+            <div class="stat-item reveal">
+                <h2 class="counter" data-target="99">0</h2><span>%</span>
+                <p>Índice de Satisfação</p>
+            </div>
+        </div>
+    </section>
+    <section id="protocolos" class="protocols">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Protocolo Tecnológico Plena</h2>
+                <p>Clique nos segmentos abaixo para ver como atuamos em cada ambiente</p>
+                <div class="gold-line"></div>
+            </div>
+
+            <div class="tabs-container reveal">
+                <div class="tab-buttons">
+                    <button type="button" class="tab-btn active" onclick="openTab(event, 'tab-escritorio')"><i class="fas fa-laptop-house"></i> Escritórios</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab-clinica')"><i class="fas fa-hospital-user"></i> Clínicas & Saúde</button>
+                    <button type="button" class="tab-btn" onclick="openTab(event, 'tab-posobra')"><i class="fas fa-hard-hat"></i> Pós-Obra Fina</button>
+                </div>
+
+                <div id="tab-escritorio" class="tab-content active">
+                    <div class="tab-grid">
+                        <div>
+                            <h3>Higienização Corporativa Sem Interrupções</h3>
+                            <ul class="check-list">
+                                <li><i class="fas fa-check-circle"></i> Limpeza técnica de estações de trabalho, monitores e periféricos.</li>
+                                <li><i class="fas fa-check-circle"></i> Aspiração silenciosa de alta filtragem (HEPA) para carpetes e estofados.</li>
+                                <li><i class="fas fa-check-circle"></i> Higienização e reposição completa de copas e sanitários.</li>
+                            </ul>
+                        </div>
+                        <div class="tech-badge-box">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Produtos Neutros & Biodegradáveis</h4>
+                            <p>Sem odores fortes que incomodam colaboradores e clientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-clinica" class="tab-content">
+                    <div class="tab-grid">
+                        <div>
+                            <h3>Sanitização de Grau Hospitalar</h3>
+                            <ul class="check-list">
+                                <li><i class="fas fa-check-circle"></i> Desinfecção rigorosa de recepções, consultórios e áreas críticas.</li>
+                                <li><i class="fas fa-check-circle"></i> Uso de quaternário de amônio e sanitizantes aprovados pela ANVISA.</li>
+                                <li><i class="fas fa-check-circle"></i> Controle cruzado de panos por cores (evita contaminação entre setores).</li>
+                            </ul>
+                        </div>
+                        <div class="tech-badge-box">
+                            <i class="fas fa-biohazard"></i>
+                            <h4>Biossegurança Total</h4>
+                            <p>Protocolos alinhados às normas da vigilância sanitária.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-posobra" class="tab-content">
+                    <div class="tab-grid">
+                        <div>
+                            <h3>Entrega Técnica Pronta para Inaugurar</h3>
+                            <ul class="check-list">
+                                <li><i class="fas fa-check-circle"></i> Remoção segura de respingos de tinta, rejunte, silicone e poeira fina.</li>
+                                <li><i class="fas fa-check-circle"></i> Limpeza profunda de vidraças, esquadrias, fachadas e luminárias.</li>
+                                <li><i class="fas fa-check-circle"></i> Tratamento e brilho final em porcelanatos e pisos vinílicos.</li>
+                            </ul>
+                        </div>
+                        <div class="tech-badge-box">
+                            <i class="fas fa-magic"></i>
+                            <h4>Acabamento Impecável</h4>
+                            <p>Maquinário profissional para entrega rápida no prazo da sua obra.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Nossas Especialidades</h2>
+                <div class="gold-line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card tilt-card reveal">
+                    <i class="fas fa-building icon-gold"></i>
+                    <h3>Escritórios e Empresas</h3>
+                    <p>Higienização completa de estações de trabalho, salas de reunião e áreas comuns com máxima discrição.</p>
+                </div>
+                <div class="service-card tilt-card reveal">
+                    <i class="fas fa-pump-medical icon-gold"></i>
+                    <h3>Clínicas e Consultórios</h3>
+                    <p>Protocolos rigorosos de desinfecção e sanitização com produtos hospitalares certificados.</p>
+                </div>
+                <div class="service-card tilt-card reveal">
+                    <i class="fas fa-broom icon-gold"></i>
+                    <h3>Pós-Obra Comercial</h3>
+                    <p>Remoção técnica de resíduos, limpeza fina de vidros, fachadas e pisos para inauguração imediata.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulador" class="simulator">
+        <div class="container">
+            <div class="sim-box reveal">
+                <h2>Monte seu Plano de Limpeza</h2>
+                <p>Personalize as especificações abaixo e envie direto para o WhatsApp da Leticia Louteiro.</p>
+                <form id="quoteForm">
+                    <div class="form-group">
+                        <label>Tipo de Ambiente:</label>
+                        <select id="ambiente">
+                            <option value="Escritório / Sala Comercial">Escritório / Sala Comercial</option>
+                            <option value="Clínica / Consultório">Clínica / Consultório</option>
+                            <option value="Loja / Comércio">Loja / Comércio</option>
+                            <option value="Condomínio / Prédio">Condomínio / Prédio</option>
+                            <option value="Limpeza Pós-Obra">Limpeza Pós-Obra</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tamanho Aproximado: <span id="tamanhoVal" class="gold-text">100</span> m²</label>
+                        <input type="range" id="tamanho" min="30" max="1000" step="10" value="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Frequência Desejada:</label>
+                        <select id="frequencia">
+                            <option value="Diária">Diária (Segunda a Sexta/Sábado)</option>
+                            <option value="2x a 3x por semana">2x a 3x por semana</option>
+                            <option value="Semanal">Semanal (1x por semana)</option>
+                            <option value="Avulsa / Pontual">Avulsa / Pontual</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-gold full-btn">
+                        <i class="fab fa-whatsapp"></i> Enviar Solicitação para Leticia
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3>PLENA LIMPEZA COMERCIAL</h3>
+                <p>Cuidado, agilidade e excelência em cada detalhe.</p>
+            </div>
+            <div>
+                <p><strong>Atendimento Direto:</strong> Leticia Louteiro</p>
+                <p><i class="fab fa-whatsapp"></i> +55 67 99241-6955</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Falar com Leticia Louteiro">
+        <i class="fab fa-whatsapp"></i>
+        <span>Orçamento Online</span>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
