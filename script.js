@@ -1,52 +1,44 @@
-const slider = document.getElementById('tamanho');
-const output = document.getElementById('tamanhoVal');
-slider.oninput = function() {
-    output.innerHTML = this.value;
-};
+const typewriterEl = document.getElementById('typewriter');
+const frases = ["Excelência Comercial", "Ambiente Impecável", "Equipe Especializada", "Tecnologia em Limpeza"];
+let fIdx = 0, cIdx = 0, del = false;
+function digitar() {
+    if (!typewriterEl) return;
+    const atual = frases[fIdx];
+    typewriterEl.textContent = atual.substring(0, del ? --cIdx : ++cIdx);
+    if (!del && cIdx === atual.length) { del = true; setTimeout(digitar, 2000); return; }
+    if (del && cIdx === 0) { del = false; fIdx = (fIdx + 1) % frases.length; }
+    setTimeout(digitar, del ? 45 : 85);
+}
+digitar();
 
-document.getElementById('quoteForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const ambiente = document.getElementById('ambiente').value;
-    const tamanho = document.getElementById('tamanho').value;
-    const frequencia = document.getElementById('frequencia').value;
-    
-    const mensagem = `Olá *Leticia Louteiro*! Vim pelo site da *Plena Limpeza Comercial* e gostaria de um orçamento:\n\n` +
-                     `*Ambiente:* ${ambiente}\n` +
-                     `*Tamanho:* Aprox. ${tamanho} m²\n` +
-                     `*Frequência:* ${frequencia}`;
-                     
-    const base = "https://wa.me";
-    const numero = "/5567992416955";
-    const url = base + numero + "?text=" + encodeURIComponent(mensagem);
-    window.open(url, "_blank", "noopener,noreferrer");
-});
+const slider = document.getElementById('tamanho'), output = document.getElementById('tamanhoVal');
+if (slider && output) slider.oninput = () => output.textContent = slider.value;
+
+const quoteForm = document.getElementById('quoteForm');
+if (quoteForm) {
+    quoteForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const amb = document.getElementById('ambiente').value;
+        const tam = document.getElementById('tamanho').value;
+        const freq = document.getElementById('frequencia').value;
+        const msg = `Olá *Leticia Louteiro*! Vim pelo site da *Plena Limpeza Comercial* e gostaria de um orçamento:\n\n*Ambiente:* ${amb}\n*Tamanho:* Aprox. ${tam} m²\n*Frequência:* ${freq}`;
+        window.open("https://wa.me" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+    });
+}
 
 function reveal() {
-    const reveals = document.querySelectorAll('.reveal');
-    for (let i = 0; i < reveals.length; i++) {
-        const windowHeight = window.innerHeight;
-        const elementTop = reveals[i].getBoundingClientRect().top;
-        if (elementTop < windowHeight - 80) {
-            reveals[i].classList.add('active');
-        }
-    }
+    document.querySelectorAll('.reveal').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+    });
 }
 window.addEventListener('scroll', reveal);
 reveal();
 
-const counters = document.querySelectorAll('.counter');
-counters.forEach(counter => {
-    const updateCount = () => {
-        const target = +counter.getAttribute('data-target');
-        const count = +counter.innerText;
-        const inc = target / 50;
-        if (count < target) {
-            counter.innerText = Math.ceil(count + inc);
-            setTimeout(updateCount, 30);
-        } else {
-            counter.innerText = target;
-        }
+document.querySelectorAll('.counter').forEach(c => {
+    const upd = () => {
+        const target = +c.getAttribute('data-target'), count = +c.innerText, inc = target / 50;
+        if (count < target) { c.innerText = Math.ceil(count + inc); setTimeout(upd, 30); }
+        else c.innerText = target;
     };
-    updateCount();
+    upd();
 });
